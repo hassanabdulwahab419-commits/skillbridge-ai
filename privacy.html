@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy | SkillBridge AI</title>
+  <meta name="description" content="How SkillBridge AI handles your personal data (draft).">
+  <meta name="theme-color" content="#071426">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="/" aria-label="SkillBridge AI home"><img src="/assets/logo.svg" alt="SkillBridge AI"></a>
+      <nav class="nav-text" aria-label="Main">
+        <a href="/dashboard.html#/jobs">Find work</a>
+        <a href="/dashboard.html#/workers">Hire talent</a>
+        <a href="/how-it-works.html">How it works</a>
+        <a href="/pricing.html">Pricing</a>
+      </nav>
+      <div class="nav-links" id="nav-auth">
+        <a class="btn btn-ghost" href="/login.html">Log in</a>
+        <a class="btn btn-primary" href="/register.html">Sign up</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container prose">
+<p class="note">Draft text. This has not been reviewed by a lawyer. Have it reviewed against the laws that apply to your company and your users before you launch to the public.</p>
+      <h1>Privacy Policy</h1>
+      <p class="muted">Last updated: <span id="upd"></span></p>
+      <h2>What we collect</h2>
+      <ul>
+        <li><b>Account data:</b> name, email address, password (stored only as a salted hash), role and country.</li>
+        <li><b>Profile data you add:</b> bio, skills, experience, availability, language, portfolio links and your public rating.</li>
+        <li><b>Marketplace activity:</b> jobs, applications, messages, submissions, reviews, payments and withdrawal requests.</li>
+        <li><b>Technical data:</b> IP address and actions on your account, kept in an audit log for security.</li>
+      </ul>
+      <h2>How we use it</h2>
+      <ul>
+        <li>To run the marketplace: matching, messaging, payments and dispute handling.</li>
+        <li>To keep the platform safe, prevent abuse and investigate problems.</li>
+        <li>To send account emails such as verification and password reset.</li>
+      </ul>
+      <h2>AI features</h2>
+      <p>When you use an AI feature, the text you enter and related job details may be processed to produce a suggestion. If an external AI provider is enabled by the site owner, that text is sent to the provider for that purpose. Do not put passwords or other secrets into AI tools.</p>
+      <h2>What others can see</h2>
+      <p>Your public worker profile (name, bio, skills, portfolio, rating and verification badge) is visible to anyone. Your email address, wallet and payout details are not public.</p>
+      <h2>Your choices</h2>
+      <ul>
+        <li><b>Download your data:</b> Settings &rarr; Download my data.</li>
+        <li><b>Delete your account:</b> Settings &rarr; Delete account. Your personal details are removed or anonymised. Records of completed payments may be kept where needed for accounting and dispute purposes.</li>
+        <li><b>Correct your information</b> from your profile at any time.</li>
+      </ul>
+      <h2>Security</h2>
+      <p>Passwords are hashed, sign-in uses expiring tokens and sensitive actions are logged. No system is perfectly secure; tell us right away if you suspect a problem.</p>
+      <h2>Contact</h2>
+      <p>Privacy questions: see the <a href="/contact.html">contact page</a>.</p>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; <span id="year"></span> SkillBridge AI, a Nexdata product.</div>
+      <div class="foot-links"><a href="/about.html">About</a> · <a href="/how-it-works.html">How it works</a> · <a href="/pricing.html">Pricing</a> · <a href="/contact.html">Contact</a> · <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a></div>
+    </div>
+  </footer>
+  <script src="/js/app.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    if (Session.token()) document.getElementById("nav-auth").innerHTML = '<a class="btn btn-primary" href="/dashboard.html">Dashboard</a>';
+    fetch("/api/v1/config").then((r) => r.json()).then((c) => {
+      document.querySelectorAll("[data-commission]").forEach((el) => (el.textContent = c.commission_percent));
+      document.querySelectorAll("[data-currency]").forEach((el) => (el.textContent = c.currency));
+      document.querySelectorAll("[data-min-payout]").forEach((el) => (el.textContent = c.min_payout));
+      const fee = Math.round(200 * c.commission_percent) / 100;
+      document.querySelectorAll("[data-example-fee]").forEach((el) => (el.textContent = fee));
+      document.querySelectorAll("[data-example-worker]").forEach((el) => (el.textContent = 200 - fee));
+      document.querySelectorAll("[data-contact]").forEach((el) => {
+        if (c.contact_email) { el.innerHTML = ""; const a = document.createElement("a"); a.href = "mailto:" + c.contact_email; a.textContent = c.contact_email; el.append(a); }
+      });
+    }).catch(() => {});
+  </script>
+<script>document.getElementById('upd').textContent = new Date().toLocaleDateString(undefined, {year:'numeric',month:'long',day:'numeric'});</script>
+</body>
+</html>

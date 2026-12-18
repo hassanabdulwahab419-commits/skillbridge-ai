@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How it works | SkillBridge AI</title>
+  <meta name="description" content="How workers and customers use SkillBridge AI, from sign-up to payment.">
+  <meta name="theme-color" content="#071426">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="/" aria-label="SkillBridge AI home"><img src="/assets/logo.svg" alt="SkillBridge AI"></a>
+      <nav class="nav-text" aria-label="Main">
+        <a href="/dashboard.html#/jobs">Find work</a>
+        <a href="/dashboard.html#/workers">Hire talent</a>
+        <a href="/how-it-works.html">How it works</a>
+        <a href="/pricing.html">Pricing</a>
+      </nav>
+      <div class="nav-links" id="nav-auth">
+        <a class="btn btn-ghost" href="/login.html">Log in</a>
+        <a class="btn btn-primary" href="/register.html">Sign up</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container prose">
+
+      <h1>How it works</h1>
+      <div class="split-cols">
+        <div class="card">
+          <h2>For workers</h2>
+          <ol class="steps">
+            <li><b>Create an account</b> and confirm your email address.</li>
+            <li><b>Build your profile.</b> Choose a department, pick your skills, add a short bio and portfolio links.</li>
+            <li><b>Browse funded jobs</b> and apply with a short message and your proposed approach.</li>
+            <li><b>Get hired.</b> The customer chooses a worker; you can chat in the project workspace.</li>
+            <li><b>Deliver.</b> Submit your work. The AI quality check can point out gaps before the customer sees it.</li>
+            <li><b>Get paid.</b> When the customer approves, your earnings are added to your wallet and you can request a withdrawal.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h2>For customers</h2>
+          <ol class="steps">
+            <li><b>Create an account</b> and confirm your email address.</li>
+            <li><b>Describe the work.</b> Use the AI job generator to turn a rough idea into a clear brief, deliverables and a suggested budget.</li>
+            <li><b>Fund the job.</b> The job goes live once it is funded.</li>
+            <li><b>Choose a worker</b> from applications, using the AI match score as a guide.</li>
+            <li><b>Review the work.</b> Approve it, or ask for a revision with comments.</li>
+            <li><b>Rate the worker.</b> Reviews help the next customer choose well.</li>
+          </ol>
+        </div>
+      </div>
+      <h2>If something goes wrong</h2>
+      <p>Either side can open a dispute on an active project. A SkillBridge administrator reviews the messages and submissions, then either releases the payment to the worker or refunds the customer. Both sides are told the reasoning.</p>
+      <p><a class="btn btn-primary" href="/register.html">Create a free account</a></p>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; <span id="year"></span> SkillBridge AI, a Nexdata product.</div>
+      <div class="foot-links"><a href="/about.html">About</a> · <a href="/how-it-works.html">How it works</a> · <a href="/pricing.html">Pricing</a> · <a href="/contact.html">Contact</a> · <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a></div>
+    </div>
+  </footer>
+  <script src="/js/app.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    if (Session.token()) document.getElementById("nav-auth").innerHTML = '<a class="btn btn-primary" href="/dashboard.html">Dashboard</a>';
+    fetch("/api/v1/config").then((r) => r.json()).then((c) => {
+      document.querySelectorAll("[data-commission]").forEach((el) => (el.textContent = c.commission_percent));
+      document.querySelectorAll("[data-currency]").forEach((el) => (el.textContent = c.currency));
+      document.querySelectorAll("[data-min-payout]").forEach((el) => (el.textContent = c.min_payout));
+      const fee = Math.round(200 * c.commission_percent) / 100;
+      document.querySelectorAll("[data-example-fee]").forEach((el) => (el.textContent = fee));
+      document.querySelectorAll("[data-example-worker]").forEach((el) => (el.textContent = 200 - fee));
+      document.querySelectorAll("[data-contact]").forEach((el) => {
+        if (c.contact_email) { el.innerHTML = ""; const a = document.createElement("a"); a.href = "mailto:" + c.contact_email; a.textContent = c.contact_email; el.append(a); }
+      });
+    }).catch(() => {});
+  </script>
+</body>
+</html>

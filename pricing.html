@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pricing | SkillBridge AI</title>
+  <meta name="description" content="SkillBridge AI is free to join. A platform fee is taken from completed, paid work only.">
+  <meta name="theme-color" content="#071426">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="/" aria-label="SkillBridge AI home"><img src="/assets/logo.svg" alt="SkillBridge AI"></a>
+      <nav class="nav-text" aria-label="Main">
+        <a href="/dashboard.html#/jobs">Find work</a>
+        <a href="/dashboard.html#/workers">Hire talent</a>
+        <a href="/how-it-works.html">How it works</a>
+        <a href="/pricing.html">Pricing</a>
+      </nav>
+      <div class="nav-links" id="nav-auth">
+        <a class="btn btn-ghost" href="/login.html">Log in</a>
+        <a class="btn btn-primary" href="/register.html">Sign up</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container prose">
+
+      <h1>Pricing</h1>
+      <p class="lead">Joining is free. We only earn when work is completed and paid.</p>
+      <div class="grid grid-3 mb">
+        <div class="card"><h3>Workers</h3><p>Free to join and apply. A platform fee of <b><span data-commission>15</span>%</b> is taken from each completed job.</p></div>
+        <div class="card"><h3>Customers</h3><p>Free to join and post. You fund the budget you set; there is no extra fee on top of it.</p></div>
+        <div class="card"><h3>Withdrawals</h3><p>Workers can withdraw earnings of <span data-currency>USD</span> <span data-min-payout>5</span> or more. Your bank or mobile money provider may charge its own fees.</p></div>
+      </div>
+      <h2>Example</h2>
+      <div class="card">
+        <p>A customer funds a job at <b><span data-currency>USD</span> 200</b>.</p>
+        <ul class="checklist">
+          <li>The worker receives <b><span data-currency>USD</span> <span data-example-worker>170</span></b> when the work is approved.</li>
+          <li>SkillBridge AI keeps <b><span data-currency>USD</span> <span data-example-fee>30</span></b> (<span data-commission>15</span>%).</li>
+        </ul>
+        <p class="muted small">Every job page shows the amount the worker would receive before they apply.</p>
+      </div>
+      <h2>If a job is cancelled or refunded</h2>
+      <p>If a funded job is cancelled before work starts, the full amount is refunded to the customer. If a dispute is decided in the customer's favour, the funded amount for that assignment is refunded.</p>
+      <p class="note">Payments in this version run in <b>test mode</b>: no real money moves. A live payment provider is connected before real customers are charged.</p>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; <span id="year"></span> SkillBridge AI, a Nexdata product.</div>
+      <div class="foot-links"><a href="/about.html">About</a> · <a href="/how-it-works.html">How it works</a> · <a href="/pricing.html">Pricing</a> · <a href="/contact.html">Contact</a> · <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a></div>
+    </div>
+  </footer>
+  <script src="/js/app.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    if (Session.token()) document.getElementById("nav-auth").innerHTML = '<a class="btn btn-primary" href="/dashboard.html">Dashboard</a>';
+    fetch("/api/v1/config").then((r) => r.json()).then((c) => {
+      document.querySelectorAll("[data-commission]").forEach((el) => (el.textContent = c.commission_percent));
+      document.querySelectorAll("[data-currency]").forEach((el) => (el.textContent = c.currency));
+      document.querySelectorAll("[data-min-payout]").forEach((el) => (el.textContent = c.min_payout));
+      const fee = Math.round(200 * c.commission_percent) / 100;
+      document.querySelectorAll("[data-example-fee]").forEach((el) => (el.textContent = fee));
+      document.querySelectorAll("[data-example-worker]").forEach((el) => (el.textContent = 200 - fee));
+      document.querySelectorAll("[data-contact]").forEach((el) => {
+        if (c.contact_email) { el.innerHTML = ""; const a = document.createElement("a"); a.href = "mailto:" + c.contact_email; a.textContent = c.contact_email; el.append(a); }
+      });
+    }).catch(() => {});
+  </script>
+</body>
+</html>

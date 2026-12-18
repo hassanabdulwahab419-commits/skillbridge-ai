@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in | SkillBridge AI</title>
+  <meta name="theme-color" content="#071426">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="/" aria-label="SkillBridge AI home"><img src="/assets/logo.svg" alt="SkillBridge AI"></a>
+      <a class="btn btn-ghost" href="/register.html">Sign up</a>
+    </div>
+  </header>
+
+  <main class="auth-wrap">
+    <div class="auth-card">
+      <h1>Welcome back</h1>
+      <p>Log in to continue to SkillBridge AI.</p>
+
+      <form id="login-form" novalidate>
+        <div class="form-error" role="alert"></div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input class="input" id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+          <div class="field-error" data-error-for="email"></div>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="current-password" required>
+          <div class="field-error" data-error-for="password"></div>
+        </div>
+
+        <div class="field-row"><a class="small" href="/forgot-password.html">Forgot password?</a></div>
+        <button class="btn btn-primary btn-lg btn-block" type="submit">Log in</button>
+      </form>
+
+      <p class="auth-foot">New here? <a href="/register.html">Create an account</a></p>
+    </div>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script>
+    redirectIfLoggedIn();
+    wireAuthForm(
+      document.getElementById("login-form"),
+      (v) => {
+        const p = {};
+        if (!EMAIL_PATTERN.test((v.email || "").trim())) p.email = "Please enter a valid email address.";
+        if (!v.password) p.password = "Please enter your password.";
+        return p;
+      },
+      (v) => api("/auth/login", { method: "POST", body: { email: v.email, password: v.password } })
+    );
+  </script>
+</body>
+</html>

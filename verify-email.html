@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verify your email | SkillBridge AI</title>
+  <meta name="theme-color" content="#071426">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="/" aria-label="SkillBridge AI home"><img src="/assets/logo.svg" alt="SkillBridge AI"></a>
+    </div>
+  </header>
+
+  <main class="auth-wrap">
+    <div class="auth-card status-box">
+      <div class="status-icon" id="icon" aria-hidden="true">…</div>
+      <h1 id="title">Verifying your email…</h1>
+      <p id="message">One moment.</p>
+      <a class="btn btn-primary" id="next" href="/dashboard.html" hidden>Continue</a>
+    </div>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script>
+    (async function () {
+      const token = new URLSearchParams(location.search).get("token");
+      const icon = document.getElementById("icon");
+      const next = document.getElementById("next");
+      function done(ok, title, message) {
+        icon.textContent = ok ? "✓" : "!";
+        icon.className = "status-icon " + (ok ? "ok" : "bad");
+        document.getElementById("title").textContent = title;
+        document.getElementById("message").textContent = message;
+        next.textContent = Session.token() ? "Go to dashboard" : "Log in";
+        next.href = Session.token() ? "/dashboard.html" : "/login.html";
+        next.hidden = false;
+      }
+      if (!token) { done(false, "Link not valid", "This verification link is missing its token."); return; }
+      try {
+        await api("/auth/verify-email", { method: "POST", body: { token } });
+        done(true, "Email verified", "Thank you. Your email address is confirmed.");
+      } catch (err) {
+        done(false, "Could not verify", err.message);
+      }
+    })();
+  </script>
+</body>
+</html>

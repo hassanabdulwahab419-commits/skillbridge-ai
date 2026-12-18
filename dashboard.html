@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkillBridge AI</title>
+  <meta name="theme-color" content="#071426">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav" style="max-width:none">
+      <a href="/" aria-label="SkillBridge AI home"><img src="/assets/logo.svg" alt="SkillBridge AI"></a>
+      <div class="nav-links" id="nav-right"></div>
+    </div>
+  </header>
+  <div class="testbar" id="testbar" hidden>Test mode: payments are recorded but no real money moves.</div>
+
+  <div id="app">
+    <aside class="side" id="side" aria-label="Dashboard menu" hidden></aside>
+    <main class="main">
+      <div id="banner"></div>
+      <div id="view" tabindex="-1" style="outline:none"><div class="loading">Loading…</div></div>
+    </main>
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/spa.js"></script>
+  <script src="/js/views-market.js"></script>
+  <script src="/js/views-work.js"></script>
+  <script src="/js/views-admin.js"></script>
+  <script>boot();</script>
+</body>
+</html>

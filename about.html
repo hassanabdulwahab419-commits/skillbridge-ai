@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | SkillBridge AI</title>
+  <meta name="description" content="SkillBridge AI connects businesses with skilled workers through a global, AI-assisted digital work marketplace.">
+  <meta name="theme-color" content="#071426">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="/" aria-label="SkillBridge AI home"><img src="/assets/logo.svg" alt="SkillBridge AI"></a>
+      <nav class="nav-text" aria-label="Main">
+        <a href="/dashboard.html#/jobs">Find work</a>
+        <a href="/dashboard.html#/workers">Hire talent</a>
+        <a href="/how-it-works.html">How it works</a>
+        <a href="/pricing.html">Pricing</a>
+      </nav>
+      <div class="nav-links" id="nav-auth">
+        <a class="btn btn-ghost" href="/login.html">Log in</a>
+        <a class="btn btn-primary" href="/register.html">Sign up</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container prose">
+
+      <h1>About SkillBridge AI</h1>
+      <p class="lead">Connect Skills. Create Opportunities. Earn Globally.</p>
+      <p>SkillBridge AI is a digital work marketplace. Businesses and individuals post work that can be done online, such as websites, designs, automation and research. Skilled people around the world apply, do the work and are paid when it is approved.</p>
+      <h2>What makes it different</h2>
+      <ul>
+        <li><b>Funded work only.</b> A job is only shown as available once the customer has funded it, so workers are not asked to start unpaid work.</li>
+        <li><b>AI that supports people.</b> AI helps write a clear job brief, suggests good matches and gives workers a study partner. A person always makes the final decision.</li>
+        <li><b>Clear money.</b> The platform fee and the amount a worker receives are shown before anyone commits.</li>
+        <li><b>Work for every level.</b> Beginners, intermediate workers and experts all find suitable jobs.</li>
+      </ul>
+      <h2>Who is behind it</h2>
+      <p>SkillBridge AI is a product of Nexdata. The website comes first and works on phones; Android and iOS apps are planned once the website is stable.</p>
+      <p><a class="btn btn-primary" href="/register.html?role=worker">Find work</a> <a class="btn btn-ghost" href="/register.html?role=customer">Hire talent</a></p>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; <span id="year"></span> SkillBridge AI, a Nexdata product.</div>
+      <div class="foot-links"><a href="/about.html">About</a> · <a href="/how-it-works.html">How it works</a> · <a href="/pricing.html">Pricing</a> · <a href="/contact.html">Contact</a> · <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a></div>
+    </div>
+  </footer>
+  <script src="/js/app.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    if (Session.token()) document.getElementById("nav-auth").innerHTML = '<a class="btn btn-primary" href="/dashboard.html">Dashboard</a>';
+    fetch("/api/v1/config").then((r) => r.json()).then((c) => {
+      document.querySelectorAll("[data-commission]").forEach((el) => (el.textContent = c.commission_percent));
+      document.querySelectorAll("[data-currency]").forEach((el) => (el.textContent = c.currency));
+      document.querySelectorAll("[data-min-payout]").forEach((el) => (el.textContent = c.min_payout));
+      const fee = Math.round(200 * c.commission_percent) / 100;
+      document.querySelectorAll("[data-example-fee]").forEach((el) => (el.textContent = fee));
+      document.querySelectorAll("[data-example-worker]").forEach((el) => (el.textContent = 200 - fee));
+      document.querySelectorAll("[data-contact]").forEach((el) => {
+        if (c.contact_email) { el.innerHTML = ""; const a = document.createElement("a"); a.href = "mailto:" + c.contact_email; a.textContent = c.contact_email; el.append(a); }
+      });
+    }).catch(() => {});
+  </script>
+</body>
+</html>

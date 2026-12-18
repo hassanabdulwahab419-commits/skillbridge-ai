@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create your account | SkillBridge AI</title>
+  <meta name="theme-color" content="#071426">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="/" aria-label="SkillBridge AI home"><img src="/assets/logo.svg" alt="SkillBridge AI"></a>
+      <a class="btn btn-ghost" href="/login.html">Log in</a>
+    </div>
+  </header>
+
+  <main class="auth-wrap">
+    <div class="auth-card">
+      <h1>Create your account</h1>
+      <p>Join SkillBridge AI. It's free.</p>
+
+      <form id="register-form" novalidate>
+        <div class="form-error" role="alert"></div>
+
+        <div class="field">
+          <label id="role-label">I want to</label>
+          <div class="role-toggle" role="radiogroup" aria-labelledby="role-label">
+            <input type="radio" id="role-worker" name="role" value="worker" checked>
+            <label for="role-worker">Find work<small>I'm a worker</small></label>
+            <input type="radio" id="role-customer" name="role" value="customer">
+            <label for="role-customer">Hire talent<small>I'm a customer</small></label>
+          </div>
+          <div class="field-error" data-error-for="role"></div>
+        </div>
+
+        <div class="field">
+          <label for="full_name">Full name</label>
+          <input class="input" id="full_name" name="full_name" type="text" autocomplete="name" required>
+          <div class="field-error" data-error-for="full_name"></div>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input class="input" id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+          <div class="field-error" data-error-for="email"></div>
+        </div>
+
+        <div class="field">
+          <label for="country">Country <span style="color:var(--muted);font-weight:400">(optional)</span></label>
+          <input class="input" id="country" name="country" type="text" autocomplete="country-name" placeholder="e.g. Nigeria">
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="new-password" required>
+          <div class="hint">At least 8 characters, with a letter and a number.</div>
+          <div class="field-error" data-error-for="password"></div>
+        </div>
+
+        <div class="field">
+          <label for="confirm">Confirm password</label>
+          <input class="input" id="confirm" name="confirm" type="password" autocomplete="new-password" required>
+          <div class="field-error" data-error-for="confirm"></div>
+        </div>
+
+        <button class="btn btn-primary btn-lg btn-block" type="submit">Create account</button>
+      </form>
+
+      <p class="auth-foot">Already have an account? <a href="/login.html">Log in</a></p>
+    </div>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script>
+    redirectIfLoggedIn();
+    const wanted = new URLSearchParams(location.search).get("role");
+    if (wanted === "customer" || wanted === "worker") document.getElementById("role-" + wanted).checked = true;
+
+    wireAuthForm(
+      document.getElementById("register-form"),
+      (v) => {
+        const p = {};
+        if (!v.full_name || v.full_name.trim().length < 2) p.full_name = "Please enter your full name.";
+        if (!EMAIL_PATTERN.test((v.email || "").trim())) p.email = "Please enter a valid email address.";
+        if (!v.password || v.password.length < 8) p.password = "Password must be at least 8 characters.";
+        else if (!/[A-Za-z]/.test(v.password) || !/\d/.test(v.password)) p.password = "Password needs at least one letter and one number.";
+        if (v.confirm !== v.password) p.confirm = "Passwords do not match.";
+        return p;
+      },
+      (v) => api("/auth/register", {
+        method: "POST",
+        body: { full_name: v.full_name, email: v.email, password: v.password, role: v.role, country: v.country },
+      }).then((d) => {
+        // Development only: the API returns the verification link when email sending is not set up.
+        if (d.dev_verification_url) sessionStorage.setItem("sb_dev_verify", d.dev_verification_url);
+        return d;
+      })
+    );
+  </script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terms of Service | SkillBridge AI</title>
+  <meta name="description" content="Terms of Service for SkillBridge AI (draft).">
+  <meta name="theme-color" content="#071426">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="/" aria-label="SkillBridge AI home"><img src="/assets/logo.svg" alt="SkillBridge AI"></a>
+      <nav class="nav-text" aria-label="Main">
+        <a href="/dashboard.html#/jobs">Find work</a>
+        <a href="/dashboard.html#/workers">Hire talent</a>
+        <a href="/how-it-works.html">How it works</a>
+        <a href="/pricing.html">Pricing</a>
+      </nav>
+      <div class="nav-links" id="nav-auth">
+        <a class="btn btn-ghost" href="/login.html">Log in</a>
+        <a class="btn btn-primary" href="/register.html">Sign up</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container prose">
+<p class="note">Draft text. This has not been reviewed by a lawyer. Have it reviewed against the laws that apply to your company and your users before you launch to the public.</p>
+      <h1>Terms of Service</h1>
+      <p class="muted">Last updated: <span id="upd"></span></p>
+      <h2>1. About these terms</h2>
+      <p>These terms apply when you use SkillBridge AI, a marketplace that connects customers who need digital work done with workers who can do it. By creating an account you agree to them.</p>
+      <h2>2. Accounts</h2>
+      <ul>
+        <li>You must give accurate information and keep your password private.</li>
+        <li>You must confirm your email address before you can post jobs, apply, message or request payouts.</li>
+        <li>You are responsible for activity on your account. Tell us if you think it has been accessed by someone else.</li>
+        <li>We may suspend an account that breaks these terms or puts other users at risk.</li>
+      </ul>
+      <h2>3. Customers and workers</h2>
+      <ul>
+        <li>Customers describe the work honestly, set a fair budget and fund it before the job is shown to workers.</li>
+        <li>Workers apply only for work they can do, deliver what was agreed and do not submit work they do not have the right to use.</li>
+        <li>Customers review submitted work promptly and approve it or explain what must change.</li>
+        <li>Users may not use the platform to move a project off the platform to avoid the platform fee.</li>
+      </ul>
+      <h2>4. Payments and fees</h2>
+      <p>Customers fund the job budget. When the customer approves the work, the platform fee shown on the pricing page is deducted and the remainder is credited to the worker's wallet. Workers can request withdrawals above the minimum amount; withdrawals are processed by an administrator. Refunds follow the rules on the pricing page and the outcome of any dispute.</p>
+      <h2>5. AI features</h2>
+      <p>AI features, including job drafts, match scores, the work assistant and submission checks, give suggestions only. They can be wrong. You are responsible for decisions you make using them. AI-generated opportunities are reviewed by a person before they are published.</p>
+      <h2>6. Disputes</h2>
+      <p>If you cannot agree, either side can open a dispute. An administrator reviews the project record and decides whether to release the payment or refund the customer. We aim to be fair but cannot guarantee any particular outcome.</p>
+      <h2>7. Prohibited use</h2>
+      <p>You may not use SkillBridge AI for anything illegal, to harass others, to post misleading jobs or profiles, to attempt to break or overload the service, or to request or deliver work that is harmful, such as malware or fraud.</p>
+      <h2>8. Liability</h2>
+      <p>The service is provided as is. To the extent the law allows, we are not liable for indirect losses, and we do not guarantee that work will be available or that any project will be completed to your satisfaction.</p>
+      <h2>9. Changes and contact</h2>
+      <p>We may update these terms and will show the date of the latest version here. Questions: see the <a href="/contact.html">contact page</a>.</p>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; <span id="year"></span> SkillBridge AI, a Nexdata product.</div>
+      <div class="foot-links"><a href="/about.html">About</a> · <a href="/how-it-works.html">How it works</a> · <a href="/pricing.html">Pricing</a> · <a href="/contact.html">Contact</a> · <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a></div>
+    </div>
+  </footer>
+  <script src="/js/app.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    if (Session.token()) document.getElementById("nav-auth").innerHTML = '<a class="btn btn-primary" href="/dashboard.html">Dashboard</a>';
+    fetch("/api/v1/config").then((r) => r.json()).then((c) => {
+      document.querySelectorAll("[data-commission]").forEach((el) => (el.textContent = c.commission_percent));
+      document.querySelectorAll("[data-currency]").forEach((el) => (el.textContent = c.currency));
+      document.querySelectorAll("[data-min-payout]").forEach((el) => (el.textContent = c.min_payout));
+      const fee = Math.round(200 * c.commission_percent) / 100;
+      document.querySelectorAll("[data-example-fee]").forEach((el) => (el.textContent = fee));
+      document.querySelectorAll("[data-example-worker]").forEach((el) => (el.textContent = 200 - fee));
+      document.querySelectorAll("[data-contact]").forEach((el) => {
+        if (c.contact_email) { el.innerHTML = ""; const a = document.createElement("a"); a.href = "mailto:" + c.contact_email; a.textContent = c.contact_email; el.append(a); }
+      });
+    }).catch(() => {});
+  </script>
+<script>document.getElementById('upd').textContent = new Date().toLocaleDateString(undefined, {year:'numeric',month:'long',day:'numeric'});</script>
+</body>
+</html>
